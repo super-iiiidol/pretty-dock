@@ -14,6 +14,8 @@
 
 ---
 
+> The idea and the first implementation come from [LLP2333/dockUnstick](https://github.com/LLP2333/dockUnstick). Thank you for digging into this and open-sourcing the approach.
+
 ## Why this exists
 
 Since macOS 27.2, the Dock has a bug that reproduces every time:
@@ -190,6 +192,8 @@ rm -f ~/Library/Logs/DockUnstick.log ~/Library/Logs/DockUnstick.log.1
 
 ## Acknowledgements
 
-DockUnstick was created by [LLP2333](https://github.com/LLP2333) and published as [LLP2333/dockUnstick](https://github.com/LLP2333/dockUnstick) under the MIT license. This repository, `pretty-dock`, keeps it going: the analysis in "Why this exists" and "The cause", and the fix that replays the lost "mouse exited" event, all come from the original author.
+DockUnstick was created by [LLP2333](https://github.com/LLP2333) and open-sourced as [LLP2333/dockUnstick](https://github.com/LLP2333/dockUnstick) under the MIT license. To be clear about it: **the idea is the original author's**, not ours.
 
-Thanks to the original author for digging into this so carefully, and to everyone who reported the same bug. The original copyright notice is kept in [LICENSE](LICENSE).
+The idea was not to guess how the Dock should hide, but to watch the "entered/exited" events the window server sends the Dock with a listen-only event tap, keep the "mouse exited" the Dock missed, and replay it after a Space switch so the Dock finishes the hover exit by itself. No cursor movement, no Dock restart, no screen reading — that approach is what makes this project possible at all.
+
+This repository, `pretty-dock`, only iterates on top of it: the menu bar panel, the icon styles, the statistics and the logging. The core principle is unchanged. The original copyright notice is kept in [LICENSE](LICENSE). Thanks as well to everyone who reported the same bug.

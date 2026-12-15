@@ -14,6 +14,8 @@
 
 ---
 
+> 本项目的思路与最初的实现来自 [LLP2333/dockUnstick](https://github.com/LLP2333/dockUnstick)，感谢原作者把问题查清楚并开源出来。
+
 ## 为什么写这个项目
 
 升级到 macOS 27.2 之后，Dock 出现了一个能稳定复现的问题:
@@ -190,6 +192,8 @@ rm -f ~/Library/Logs/DockUnstick.log ~/Library/Logs/DockUnstick.log.1
 
 ## 致谢
 
-DockUnstick 由 [LLP2333](https://github.com/LLP2333) 创作，原项目是 [LLP2333/dockUnstick](https://github.com/LLP2333/dockUnstick)，采用 MIT 许可证。本仓库 `pretty-dock` 基于它继续维护:前面"为什么写这个项目"和"原因"两节的分析、以及重放"鼠标离开"事件的修复思路，都来自原作者。
+DockUnstick 由 [LLP2333](https://github.com/LLP2333) 创作并开源在 [LLP2333/dockUnstick](https://github.com/LLP2333/dockUnstick)，采用 MIT 许可证。这一点必须说清楚：**本项目的思路来自原作者**，不是我们自己想出来的。
 
-感谢原作者把这个问题查得这么清楚，也感谢所有反馈同类问题的用户。原始的版权声明保留在 [LICENSE](LICENSE) 中。
+原作者的思路是：不去猜 Dock 该怎么收回，而是用只监听的事件监听盯住窗口服务器发给 Dock 的"进入/离开"两种事件，记住被 Dock 漏掉的那一次"鼠标离开"，然后在切换 Space 之后把它原样重放一遍，让 Dock 自己走完退出悬停的流程。不移动鼠标、不重启 Dock、不读屏幕内容 —— 正是这个思路让本项目有可能成立。
+
+本仓库 `pretty-dock` 只是沿着这个思路继续迭代：菜单栏面板、图标样式、统计和日志这些体验上的打磨，核心原理没有变。原始的版权声明保留在 [LICENSE](LICENSE) 中，也感谢所有反馈同类问题的用户。

@@ -11,8 +11,6 @@ final class MainModel: ObservableObject {
     @Published var menuBarIcon = MenuBarIconStyle.original
     @Published var launchAtLogin = false
     @Published var language = AppLanguage.system
-    @Published var retryCount = 0
-    @Published var retryInterval = 0.0
     @Published var loggingEnabled = false
 
     let showPermissions: () -> Void
@@ -43,8 +41,6 @@ final class MainModel: ObservableObject {
         menuBarIcon = Preferences.menuBarIcon
         launchAtLogin = LaunchAtLogin.isEnabled
         language = AppLanguage.setting
-        retryCount = Preferences.retryCount
-        retryInterval = Preferences.retryInterval
         loggingEnabled = Preferences.loggingEnabled
     }
 
@@ -91,7 +87,6 @@ struct MainView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         rescueCard
                         weekCard
-                        repairPacingCard
                         settingsCard
                         footer
                     }
@@ -353,67 +348,6 @@ struct MainView: View {
         }
     }
 
-    private var repairPacingCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                sectionHeader(L("修复节奏", "Repair pacing"), dot: .orange)
-                Spacer()
-                Text(L("自动检查", "Automatic checks"))
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
-            }
-
-            retries
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            LinearGradient(
-                colors: [Color.orange.opacity(0.15), Color.pink.opacity(0.045)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            ),
-            in: RoundedRectangle(cornerRadius: 20, style: .continuous)
-        )
-        .overlay {
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(Color.orange.opacity(0.15))
-        }
-    }
-
-    private var retries: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            slider(
-                L("检查次数", "Checks"),
-                systemImage: "arrow.triangle.2.circlepath",
-                value: Binding(
-                    get: { Double(model.retryCount) },
-                    set: { Preferences.retryCount = Int($0.rounded()) }
-                ),
-                range: Double(Preferences.retryCountRange.lowerBound)...Double(Preferences.retryCountRange.upperBound),
-                step: 1,
-                text: L("\(model.retryCount) 次", "\(model.retryCount)")
-            )
-            slider(
-                L("检查间隔", "Interval"),
-                systemImage: "timer",
-                value: Binding(
-                    get: { model.retryInterval },
-                    set: { Preferences.retryInterval = $0 }
-                ),
-                range: Preferences.retryIntervalRange,
-                step: 0.1,
-                text: L("\(String(format: "%.1f", model.retryInterval)) 秒",
-                        "\(String(format: "%.1f", model.retryInterval)) s")
-            )
-            Text(L("切换 Space 后会立即检查；需要时再按这个节奏确认。",
-                   "The Dock is checked immediately after a Space switch, then again only if needed."))
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
     private var footer: some View {
         HStack(spacing: 12) {
             Button {
@@ -444,28 +378,6 @@ struct MainView: View {
         .font(.caption)
         .foregroundStyle(.secondary)
         .padding(.horizontal, 2)
-    }
-
-    private func slider(
-        _ title: String,
-        systemImage: String,
-        value: Binding<Double>,
-        range: ClosedRange<Double>,
-        step: Double,
-        text: String
-    ) -> some View {
-        VStack(spacing: 4) {
-            HStack {
-                Label(title, systemImage: systemImage)
-                Spacer()
-                Text(text)
-                    .font(.caption2)
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
-            }
-            Slider(value: value, in: range, step: step)
-                .controlSize(.small)
-        }
     }
 
     private func panel<Content: View>(

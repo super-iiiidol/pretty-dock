@@ -1,7 +1,7 @@
 import Foundation
 import ServiceManagement
 
-let repositoryURL = URL(string: "https://github.com/LLP2333/dockUnstick")!
+let repositoryURL = URL(string: "https://github.com/super-iiiidol/pretty-dock")!
 
 enum Preferences {
     static let didChange = Notification.Name("PreferencesDidChange")
@@ -28,37 +28,6 @@ enum Preferences {
         }
     }
 
-    static let retryCountRange = 0...5
-    static let retryIntervalRange = 0.1...1.0
-
-    /// How many times the Dock is checked again after the first check, when that
-    /// check could not confirm the Dock is fine. Read at every Space change.
-    static var retryCount: Int {
-        get { (UserDefaults.standard.object(forKey: "retryCount") as? Int ?? 3).clamped(to: retryCountRange) }
-        set {
-            let value = newValue.clamped(to: retryCountRange)
-            guard value != retryCount else { return }
-            UserDefaults.standard.set(value, forKey: "retryCount")
-            log("retry count: \(value)")
-            NotificationCenter.default.post(name: didChange, object: nil)
-        }
-    }
-
-    /// Seconds between those checks, in steps of 0.1.
-    static var retryInterval: Double {
-        get { (UserDefaults.standard.object(forKey: "retryInterval") as? Double ?? 0.5).clamped(to: retryIntervalRange) }
-        set {
-            let value = ((newValue * 10).rounded() / 10).clamped(to: retryIntervalRange)
-            guard value != retryInterval else { return }
-            UserDefaults.standard.set(value, forKey: "retryInterval")
-            log("retry interval: \(value)s")
-            NotificationCenter.default.post(name: didChange, object: nil)
-        }
-    }
-}
-
-extension Comparable {
-    func clamped(to range: ClosedRange<Self>) -> Self { min(max(self, range.lowerBound), range.upperBound) }
 }
 
 /// Login item through SMAppService.

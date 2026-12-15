@@ -75,7 +75,7 @@ DockUnstick 做的，就是在发现店主还在等客人时，把门卫那通�
 ## 它做了什么
 
 - **记录:** 用只监听的事件监听(`CGEvent.tapCreateForPid`)挂在 Dock 进程上，只订阅"进入/离开"两种事件，保存最近一次"鼠标离开"事件。
-- **检测:** 每次切换 Space 后立即检查一次；如果鼠标还在 Dock 上，或者修复没有生效，就按设定的间隔再检查，默认最多再检查 3 次、每次间隔 0.5 秒。如果鼠标已经不在 Dock 上，但 Dock 仍有图标处于悬停状态，或者本该自动隐藏却仍然显示，就判定为卡住。
+- **检测:** 每次切换 Space 后立即检查一次；如果鼠标还在 Dock 上，或者修复没有生效，就每隔 0.5 秒再检查，最多再检查 3 次。如果鼠标已经不在 Dock 上，但 Dock 仍有图标处于悬停状态，或者本该自动隐藏却仍然显示，就判定为卡住。
 - **修复:** 把保存的"鼠标离开"事件复制一份，更新为当前时间和鼠标位置，投递给 Dock 进程(`CGEvent.postToPid`)。Dock 收到它漏掉的事件后，正常退出悬停并收回。
 
 整个过程**不移动鼠标指针、不重启 Dock、不读取屏幕内容、不联网**。平时不轮询，只在切换 Space 后检查几次。所用接口都是公开 API。
@@ -88,7 +88,7 @@ DockUnstick 做的，就是在发现店主还在等客人时，把门卫那通�
 
 ### 方式一：下载编译好的版本
 
-1. 在 [Releases](https://github.com/LLP2333/dockUnstick/releases) 页面下载最新的 `DockUnstick-x.y.z.zip`，解压后把 `DockUnstick.app` 拖到"应用程序"文件夹；
+1. 在 [Releases](https://github.com/super-iiiidol/pretty-dock/releases) 页面下载最新的 `DockUnstick-x.y.z.zip`，解压后把 `DockUnstick.app` 拖到"应用程序"文件夹；
 2. 第一次打开时，macOS 会提示"无法验证开发者"并拒绝打开。这是因为本项目没有使用付费的 Apple 开发者证书签名和公证。请到 **系统设置 → 隐私与安全性**，在页面下方点「仍要打开」。
 
 也可以在终端里去掉下载标记，之后就能直接打开:
@@ -102,8 +102,8 @@ xattr -dr com.apple.quarantine /Applications/DockUnstick.app
 需要 Xcode 或 Xcode Command Line Tools(提供 `swiftc`)。
 
 ```bash
-git clone https://github.com/LLP2333/dockUnstick.git
-cd dockUnstick
+git clone https://github.com/super-iiiidol/pretty-dock.git
+cd pretty-dock
 ./build.sh
 ```
 
@@ -133,12 +133,11 @@ DockUnstick 在后台运行，不出现在 Dock 里。点击菜单栏图标会�
   - 「语言」：跟随系统、中文或 English。默认跟随系统：系统首选语言是中文时显示中文，其他语言一律显示英文；
   - 「菜单栏图标」：「dockUnstick（默认）」保留项目原版图标，另有 23 个样式，包括云朵、街机、人物头像、小动物和彩色 Emoji，选择后立即生效；
   - 「记录日志」：**默认关闭**。打开后才写入诊断日志；`--dump` 和 `--tap` 诊断模式仍会临时记录；
-  - 「修复节奏」：可调整检查次数和间隔。切换 Space 后会立即检查一次；如果没能确认 Dock 正常(鼠标还在 Dock 上，或者修复没有生效)，就按间隔再检查。次数 0–5，**默认 3 次**；间隔 0.1–1 秒，**默认 0.5 秒**。拖动后从下一次切换 Space 开始生效；
 - 打开日志、打开项目主页、重置统计或退出。
 
 ## 设置
 
-可以用 `defaults` 调整。除了 `language`、`menuBarIcon`、`loggingEnabled`、`retryCount` 和 `retryInterval` 以外，修改后都要重启 DockUnstick 才生效:
+可以用 `defaults` 调整。除了 `language`、`menuBarIcon` 和 `loggingEnabled` 以外，修改后都要重启 DockUnstick 才生效:
 
 | 键 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
@@ -146,13 +145,9 @@ DockUnstick 在后台运行，不出现在 Dock 里。点击菜单栏图标会�
 | `menuBarIcon` | 字符串 | `original` | 菜单栏图标。可选 `original`、`rocket`、`protection`、`diagnostics`、`cat`、`game`、`puzzle`、`lightning`、`cloud`、`cloudSun`、`arcade`、`bobAvatar`、`tuftAvatar`、`twinTailAvatar`、`bird`、`fish`、`alien`、`panda`、`fox`、`frog`、`bubbleTea`、`sushi`、`ghost` 或 `robot` |
 | `loggingEnabled` | bool | `false` | 是否写入日志。也可以在面板里切换 |
 | `trace` | bool | `true` | 开启日志时，每次检查都把 Dock 状态写入日志 |
-| `retryCount` | 整数 | `3` | 第一次检查没能确认 Dock 正常时，最多再检查几次(0–5)。也可以在面板里调整 |
-| `retryInterval` | 数字 | `0.5` | 每次再检查之间间隔几秒(0.1–1)。也可以在面板里调整 |
 
 ```bash
 defaults write local.dockunstick trace -bool false
-defaults write local.dockunstick retryCount -int 5
-defaults write local.dockunstick retryInterval -float 0.2
 ```
 
 日志默认关闭。开启后写入 `~/Library/Logs/DockUnstick.log`；超过 1 MB 时会改名为 `DockUnstick.log.1`(覆盖上一份)，然后重新开始写，所以两个文件加起来最多约 2 MB。
@@ -192,3 +187,9 @@ rm -f ~/Library/Logs/DockUnstick.log ~/Library/Logs/DockUnstick.log.1
 ## 许可证
 
 [MIT](LICENSE)
+
+## 致谢
+
+DockUnstick 由 [LLP2333](https://github.com/LLP2333) 创作，原项目是 [LLP2333/dockUnstick](https://github.com/LLP2333/dockUnstick)，采用 MIT 许可证。本仓库 `pretty-dock` 基于它继续维护:前面"为什么写这个项目"和"原因"两节的分析、以及重放"鼠标离开"事件的修复思路，都来自原作者。
+
+感谢原作者把这个问题查得这么清楚，也感谢所有反馈同类问题的用户。原始的版权声明保留在 [LICENSE](LICENSE) 中。

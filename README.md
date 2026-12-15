@@ -75,7 +75,7 @@ What DockUnstick does is notice when the shopkeeper is still waiting on a custom
 ## What it does
 
 - **Records:** a listen-only event tap (`CGEvent.tapCreateForPid`) on the Dock process subscribes to just the "entered/exited" events and keeps the most recent "mouse exited" event.
-- **Detects:** right after every Space switch it checks once; if the cursor is still on the Dock, or a fix didn't take, it checks again at a set interval, by default up to 3 more times, 0.5 seconds apart. If the cursor is no longer on the Dock but the Dock still has a hovered icon, or stays shown when it should have auto-hidden, the Dock is stuck.
+- **Detects:** right after every Space switch it checks once; if the cursor is still on the Dock, or a fix didn't take, it checks again every 0.5 seconds, up to 3 more times. If the cursor is no longer on the Dock but the Dock still has a hovered icon, or stays shown when it should have auto-hidden, the Dock is stuck.
 - **Fixes:** it copies the saved "mouse exited" event, updates its time and cursor position, and delivers it to the Dock process (`CGEvent.postToPid`). Once the Dock gets the event it missed, it drops the hover and hides as usual.
 
 Throughout, it **never moves the cursor, restarts the Dock, reads the screen or goes online**. It doesn't poll; it only checks a few times after each Space switch. Only public APIs are used.
@@ -88,7 +88,7 @@ Requires macOS 13 or later. Runs on both Apple silicon and Intel Macs.
 
 ### Option 1: download a build
 
-1. Download the latest `DockUnstick-x.y.z.zip` from [Releases](https://github.com/LLP2333/dockUnstick/releases), unzip it and drag `DockUnstick.app` into Applications;
+1. Download the latest `DockUnstick-x.y.z.zip` from [Releases](https://github.com/super-iiiidol/pretty-dock/releases), unzip it and drag `DockUnstick.app` into Applications;
 2. The first time you open it, macOS says it can't verify the developer and refuses to open it. That's because this project isn't signed and notarized with a paid Apple Developer certificate. Go to **System Settings → Privacy & Security** and click "Open Anyway" near the bottom.
 
 Alternatively, remove the download flag in Terminal, after which it opens normally:
@@ -102,8 +102,8 @@ xattr -dr com.apple.quarantine /Applications/DockUnstick.app
 Requires Xcode or the Xcode Command Line Tools (for `swiftc`).
 
 ```bash
-git clone https://github.com/LLP2333/dockUnstick.git
-cd dockUnstick
+git clone https://github.com/super-iiiidol/pretty-dock.git
+cd pretty-dock
 ./build.sh
 ```
 
@@ -133,12 +133,11 @@ DockUnstick runs in the background and doesn't appear in the Dock. Clicking its 
   - "Language": Same as System, 中文 or English. By default it follows the system: Chinese when your first preferred language is Chinese, English for any other language;
   - "Menu bar icon": `dockUnstick (Default)` preserves the original icon. Choose from 23 alternatives, including clouds, arcade, avatars, animals and color Emoji. The change applies immediately;
   - "Write logs": **off by default**. Logs are written only when this is enabled; the `--dump` and `--tap` diagnostic modes still log temporarily;
-  - "Repair pacing": adjust the retries and interval. The Dock is checked right after a Space switch; when that can't confirm it's fine (the cursor is still on it, or a fix didn't take), it is checked again at the interval. Retries 0–5, **3 by default**; interval 0.1–1 second, **0.5 by default**. A change applies from the next Space switch;
 - open the log, open the project page, reset statistics or quit.
 
 ## Settings
 
-These can be changed with `defaults`. Apart from `language`, `menuBarIcon`, `loggingEnabled`, `retryCount` and `retryInterval`, restart DockUnstick for a change to take effect:
+These can be changed with `defaults`. Apart from `language`, `menuBarIcon` and `loggingEnabled`, restart DockUnstick for a change to take effect:
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
@@ -146,13 +145,9 @@ These can be changed with `defaults`. Apart from `language`, `menuBarIcon`, `log
 | `menuBarIcon` | string | `original` | Menu bar artwork. Values: `original`, `rocket`, `protection`, `diagnostics`, `cat`, `game`, `puzzle`, `lightning`, `cloud`, `cloudSun`, `arcade`, `bobAvatar`, `tuftAvatar`, `twinTailAvatar`, `bird`, `fish`, `alien`, `panda`, `fox`, `frog`, `bubbleTea`, `sushi`, `ghost` or `robot` |
 | `loggingEnabled` | bool | `false` | Write diagnostic logs. Also switchable in the panel |
 | `trace` | bool | `true` | When logging is enabled, record the Dock's state at every check |
-| `retryCount` | integer | `3` | How many more checks at most when the first can't confirm the Dock is fine (0–5). Also adjustable in the panel |
-| `retryInterval` | number | `0.5` | Seconds between those checks (0.1–1). Also adjustable in the panel |
 
 ```bash
 defaults write local.dockunstick trace -bool false
-defaults write local.dockunstick retryCount -int 5
-defaults write local.dockunstick retryInterval -float 0.2
 ```
 
 Logging is off by default. When enabled, the log is at `~/Library/Logs/DockUnstick.log`. Past 1 MB it is renamed to `DockUnstick.log.1` (replacing the previous one) and a fresh log starts, so the two files together stay around 2 MB at most.
@@ -192,3 +187,9 @@ rm -f ~/Library/Logs/DockUnstick.log ~/Library/Logs/DockUnstick.log.1
 ## License
 
 [MIT](LICENSE)
+
+## Acknowledgements
+
+DockUnstick was created by [LLP2333](https://github.com/LLP2333) and published as [LLP2333/dockUnstick](https://github.com/LLP2333/dockUnstick) under the MIT license. This repository, `pretty-dock`, keeps it going: the analysis in "Why this exists" and "The cause", and the fix that replays the lost "mouse exited" event, all come from the original author.
+
+Thanks to the original author for digging into this so carefully, and to everyone who reported the same bug. The original copyright notice is kept in [LICENSE](LICENSE).

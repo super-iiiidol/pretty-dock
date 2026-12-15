@@ -11,6 +11,11 @@ func replayExit(cursor: CGPoint) -> Bool {
     return true
 }
 
+private enum RepairPacing {
+    static let retryCount = 3
+    static let retryInterval: TimeInterval = 0.5
+}
+
 // MARK: - Watcher
 
 /// Event-driven: no global pointer polling. A Space change starts one immediate
@@ -30,7 +35,7 @@ final class Watcher {
 
         ExitRecorder.onExit = { [weak self] in self?.dockExitReceived() }
         ExitRecorder.ensureAttached()
-        log("watching for Space changes (retries: \(Preferences.retryCount) x \(Preferences.retryInterval)s)")
+        log("watching for Space changes (retries: \(RepairPacing.retryCount) x \(RepairPacing.retryInterval)s)")
     }
 
     private func spaceChanged() {
@@ -74,9 +79,9 @@ final class Watcher {
             pendingAfterFix = true
             return
         }
-        let retries = Preferences.retryCount
+        let retries = RepairPacing.retryCount
         if checkOnce(round: round, of: retries) || round >= retries { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + Preferences.retryInterval) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + RepairPacing.retryInterval) { [weak self] in
             self?.check(round: round + 1, generation: current)
         }
     }

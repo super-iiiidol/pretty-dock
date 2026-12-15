@@ -1,8 +1,8 @@
 #!/bin/sh
-# Builds DockUnstick.app next to this script (ad-hoc signed).
+# Builds PrettyDock.app next to this script (ad-hoc signed).
 set -eu
 cd "$(dirname "$0")"
-APP=DockUnstick.app
+APP=PrettyDock.app
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Info.plist "$APP/Contents/Info.plist"
 # Universal binary so the app also runs on Intel Macs.
@@ -10,7 +10,7 @@ BIN=$(mktemp -d)
 for arch in arm64 x86_64; do
     swiftc -O -target "$arch-apple-macos13.0" -o "$BIN/$arch" Sources/*.swift
 done
-lipo -create "$BIN/arm64" "$BIN/x86_64" -output "$APP/Contents/MacOS/DockUnstick"
+lipo -create "$BIN/arm64" "$BIN/x86_64" -output "$APP/Contents/MacOS/PrettyDock"
 rm -rf "$BIN"
 
 # App icon: render every size iconutil expects from the 1024px master.

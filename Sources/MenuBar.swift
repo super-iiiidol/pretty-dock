@@ -60,10 +60,10 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
         guard let button = item?.button else { return }
         button.image = Preferences.menuBarIcon.image()
         button.toolTip = L(
-            "DockUnstick：已修复 \(FixStats.shared.total) 次",
-            "DockUnstick: fixed \(FixStats.shared.total) times"
+            "PrettyDock：已修复 \(FixStats.shared.total) 次",
+            "PrettyDock: fixed \(FixStats.shared.total) times"
         )
-        button.setAccessibilityLabel(L("打开 DockUnstick", "Open DockUnstick"))
+        button.setAccessibilityLabel(L("打开 PrettyDock", "Open PrettyDock"))
     }
 
     func popoverDidClose(_ notification: Notification) {

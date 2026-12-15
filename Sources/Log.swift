@@ -1,9 +1,9 @@
 import Foundation
 
 let logURL = FileManager.default.homeDirectoryForCurrentUser
-    .appendingPathComponent("Library/Logs/DockUnstick.log")
+    .appendingPathComponent("Library/Logs/PrettyDock.log")
 
-/// Past this size the log moves to DockUnstick.log.1 (replacing the previous one), so
+/// Past this size the log moves to PrettyDock.log.1 (replacing the previous one), so
 /// the two files together stay around 2 MB.
 let logSizeLimit: UInt64 = 1_000_000
 

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="Assets/AppIcon-1024.png" width="128" alt="DockUnstick icon">
+  <img src="Assets/AppIcon-1024.png" width="128" alt="PrettyDock icon">
 </p>
 
-<h1 align="center">DockUnstick</h1>
+<h1 align="center">PrettyDock</h1>
 
 <p align="center">
   A tiny background app that un-sticks the macOS Dock when it stays shown after switching full-screen Spaces.
@@ -26,7 +26,7 @@ Since macOS 27.2, the Dock has a bug that reproduces every time:
 
 The Dock then **stays shown instead of hiding**, and the icon's name tooltip stays up, as if the cursor were still resting on it. Only moving the cursor back onto the Dock and out again, or running `killall Dock`, brings it back, and the next switch breaks it again. Plenty of people have reported the same thing, and the only workaround so far has been turning off magnification.
 
-Until Apple fixes it, DockUnstick handles it in the background so you don't have to.
+Until Apple fixes it, PrettyDock handles it in the background so you don't have to.
 
 ## The cause
 
@@ -72,7 +72,7 @@ A doorman (the window server) sees a customer stand up and phones the shopkeeper
 - **The customer stays and comes back to the counter:** the doorman calls again with "a customer came in", the shopkeeper hears it, and later, when the customer really leaves, that call gets through too.
 - **The customer slips out while the shopkeeper is busy:** the doorman thinks he has already called and doesn't call again, while the shopkeeper keeps thinking the customer is still in the shop.
 
-What DockUnstick does is notice when the shopkeeper is still waiting on a customer, and **make that call again**.
+What PrettyDock does is notice when the shopkeeper is still waiting on a customer, and **make that call again**.
 
 ## What it does
 
@@ -88,15 +88,17 @@ Tested on the author's Mac: 8 of 8 stuck cases fixed, with the Dock hiding about
 
 Requires macOS 13 or later. Runs on both Apple silicon and Intel Macs.
 
+Because the app is named PrettyDock only since 0.4.0 (it was DockUnstick before), upgrading means removing the old `DockUnstick.app` and its Accessibility entry once. Settings, statistics and launch at login carry over (the bundle identifier is unchanged); under **Login Items** the entry may still be labelled with the old name until it is toggled off and on again.
+
 ### Option 1: download a build
 
-1. Download the latest `DockUnstick-x.y.z.zip` from [Releases](https://github.com/super-iiiidol/pretty-dock/releases), unzip it and drag `DockUnstick.app` into Applications;
+1. Download the latest `PrettyDock-x.y.z.zip` from [Releases](https://github.com/super-iiiidol/pretty-dock/releases), unzip it and drag `PrettyDock.app` into Applications;
 2. The first time you open it, macOS says it can't verify the developer and refuses to open it. That's because this project isn't signed and notarized with a paid Apple Developer certificate. Go to **System Settings → Privacy & Security** and click "Open Anyway" near the bottom.
 
 Alternatively, remove the download flag in Terminal, after which it opens normally:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/DockUnstick.app
+xattr -dr com.apple.quarantine /Applications/PrettyDock.app
 ```
 
 ### Option 2: build from source
@@ -109,37 +111,39 @@ cd pretty-dock
 ./build.sh
 ```
 
-Move the resulting `DockUnstick.app` into Applications before opening it:
+Move the resulting `PrettyDock.app` into Applications before opening it:
 
 ```bash
-mv DockUnstick.app /Applications/
-open /Applications/DockUnstick.app
+mv PrettyDock.app /Applications/
+open /Applications/PrettyDock.app
 ```
 
 ### Granting Accessibility
 
-On first launch, click the DockUnstick icon in the menu bar and choose "Grant…" in the panel. Turn on DockUnstick under **Privacy & Security → Accessibility**. The panel notices the permission automatically and will not keep opening additional setup windows.
+On first launch, click the PrettyDock icon in the menu bar and choose "Grant…" in the panel. Turn on PrettyDock under **Privacy & Security → Accessibility**. The panel notices the permission automatically and will not keep opening additional setup windows.
 
-> The app is ad-hoc signed, so **macOS treats every new build as a new app** and the old permission stops working. The switch then looks on but has no effect. Remove DockUnstick with **−** and add it again with **+**.
+> The app is ad-hoc signed, so **macOS treats every new build as a new app** and the old permission stops working. The switch then looks on but has no effect. Remove PrettyDock with **−** and add it again with **+**.
 >
 > For development, a Developer ID certificate provides a stable identity: `CODESIGN_IDENTITY="Developer ID Application: Name (TEAMID)" ./build.sh`.
 
 ## Using it
 
-DockUnstick runs in the background and doesn't appear in the Dock. Clicking its menu bar icon opens a lightweight anchored panel. Opening it again while it is already running shows the same panel without creating a regular window:
+PrettyDock runs in the background and doesn't appear in the Dock. Clicking its menu bar icon opens a lightweight anchored panel. Opening it again while it is already running shows the same panel without creating a regular window:
 
 - **Status:** whether it's running, with a direct link to Accessibility settings when permission is missing;
 - **Rescue dashboard:** today's rescues are the headline, with a rescue rank, streak, total fixes, success rate, last fix and seven-day activity chart;
 - **Settings:**
-  - "Launch at login": uses the system login items; the first time you may need to allow it in System Settings → General → Login Items. When started at login, DockUnstick stays quiet and does not open the panel;
+  - "Launch at login": uses the system login items; the first time you may need to allow it in System Settings → General → Login Items. When started at login, PrettyDock stays quiet and does not open the panel;
   - "Language": Same as System, 中文 or English. By default it follows the system: Chinese when your first preferred language is Chinese, English for any other language;
-  - "Menu bar icon": `dockUnstick (Default)` preserves the original icon. Choose from 23 alternatives, including clouds, arcade, avatars, animals and color Emoji. The change applies immediately;
+  - "Menu bar icon": `Original (Default)` preserves the original icon. Choose from 23 alternatives, including clouds, arcade, avatars, animals and color Emoji. The change applies immediately;
   - "Write logs": **off by default**. Logs are written only when this is enabled; the `--dump` and `--tap` diagnostic modes still log temporarily;
 - open the log, open the project page, reset statistics or quit.
 
 ## Settings
 
-These can be changed with `defaults`. Apart from `language`, `menuBarIcon` and `loggingEnabled`, restart DockUnstick for a change to take effect:
+These can be changed with `defaults`. Apart from `language`, `menuBarIcon` and `loggingEnabled`, restart PrettyDock for a change to take effect:
+
+The defaults domain is still `local.dockunstick`, the identifier the app has always shipped with, so existing settings and rescue statistics survive the rename.
 
 | Key | Type | Default | Meaning |
 |---|---|---|---|
@@ -152,7 +156,7 @@ These can be changed with `defaults`. Apart from `language`, `menuBarIcon` and `
 defaults write local.dockunstick trace -bool false
 ```
 
-Logging is off by default. When enabled, the log is at `~/Library/Logs/DockUnstick.log`. Past 1 MB it is renamed to `DockUnstick.log.1` (replacing the previous one) and a fresh log starts, so the two files together stay around 2 MB at most.
+Logging is off by default. When enabled, the log is at `~/Library/Logs/PrettyDock.log`. Past 1 MB it is renamed to `PrettyDock.log.1` (replacing the previous one) and a fresh log starts, so the two files together stay around 2 MB at most.
 
 ## Diagnostic modes
 
@@ -160,13 +164,13 @@ If a system update breaks the fix, these two modes help find out why:
 
 ```bash
 # Log every event the window server delivers to the Dock for 60 seconds (mouse moves are only counted)
-open DockUnstick.app --args --tap 60
+open PrettyDock.app --args --tap 60
 
 # After 8 seconds, dump the Dock's accessibility info (icon positions, hover state and so on)
-open DockUnstick.app --args --dump 8
+open PrettyDock.app --args --dump 8
 ```
 
-Both write to the log file above. Quit the running DockUnstick first.
+Both write to the log file above. Quit the running PrettyDock first.
 
 ## Limitations
 
@@ -176,14 +180,14 @@ Both write to the log file above. Quit the running DockUnstick first.
 
 ## Uninstalling
 
-1. Open DockUnstick, turn off "Launch at login" and click "Quit DockUnstick";
-2. Delete `DockUnstick.app`;
-3. Remove DockUnstick under System Settings → Privacy & Security → Accessibility;
+1. Open PrettyDock, turn off "Launch at login" and click "Quit PrettyDock";
+2. Delete `PrettyDock.app`;
+3. Remove PrettyDock under System Settings → Privacy & Security → Accessibility;
 4. Optionally, clear its settings, statistics and logs:
 
 ```bash
 defaults delete local.dockunstick
-rm -f ~/Library/Logs/DockUnstick.log ~/Library/Logs/DockUnstick.log.1
+rm -f ~/Library/Logs/PrettyDock.log ~/Library/Logs/PrettyDock.log.1
 ```
 
 ## License

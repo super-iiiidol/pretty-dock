@@ -114,7 +114,7 @@ struct MainView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("DockUnstick")
+                Text("PrettyDock")
                     .font(.system(size: 18, weight: .semibold, design: .rounded))
                 statusPill
             }
@@ -367,7 +367,7 @@ struct MainView: View {
             Menu {
                 Button(L("重置统计", "Reset Statistics")) { confirmReset = true }
                 Divider()
-                Button(L("退出 DockUnstick", "Quit DockUnstick")) { NSApp.terminate(nil) }
+                Button(L("退出 PrettyDock", "Quit PrettyDock")) { NSApp.terminate(nil) }
             } label: {
                 Image(systemName: "ellipsis.circle")
             }

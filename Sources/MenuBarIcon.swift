@@ -29,7 +29,7 @@ enum MenuBarIconStyle: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .original: L("dockUnstick（默认）", "dockUnstick (Default)")
+        case .original: L("原版（默认）", "Original (Default)")
         case .rocket: L("小火箭", "Little Rocket")
         case .protection: L("稳定守护", "Protection")
         case .diagnostics: L("状态诊断", "Diagnostics")
@@ -111,8 +111,8 @@ enum MenuBarIconStyle: String, CaseIterable {
         }
         image.isTemplate = !isEmoji
         image.accessibilityDescription = AXIsProcessTrusted()
-            ? L("DockUnstick 正在运行", "DockUnstick is running")
-            : L("DockUnstick 需要辅助功能权限", "DockUnstick needs Accessibility permission")
+            ? L("PrettyDock 正在运行", "PrettyDock is running")
+            : L("PrettyDock 需要辅助功能权限", "PrettyDock needs Accessibility permission")
         return image
     }
 

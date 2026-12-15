@@ -1,7 +1,7 @@
 import AppKit
 
 /// This background app shows no menu bar, but key equivalents still go through the
-/// main menu: ⌘Q and ⌘W close the front window and leave DockUnstick running.
+/// main menu: ⌘Q and ⌘W close the front window and leave PrettyDock running.
 final class KeyCommands: NSObject {
     static let shared = KeyCommands()
 

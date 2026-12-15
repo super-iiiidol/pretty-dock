@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="Assets/AppIcon-1024.png" width="128" alt="DockUnstick icon">
+  <img src="Assets/AppIcon-1024.png" width="128" alt="PrettyDock icon">
 </p>
 
-<h1 align="center">DockUnstick</h1>
+<h1 align="center">PrettyDock</h1>
 
 <p align="center">
   修复 macOS 切换全屏空间后，Dock 卡在悬停状态、不自动收回的问题。
@@ -26,7 +26,7 @@
 
 结果 Dock **一直显示着不收回**，那个图标的名称提示也一直挂着，就像鼠标还停在上面一样。只有把鼠标移回 Dock 再移开，或者执行 `killall Dock`，Dock 才会恢复，而且下次切换又会出现。社区里也有不少人报告了同样的问题，目前除了关闭放大效果，没有其他办法。
 
-在 Apple 修复之前，DockUnstick 会在后台自动处理这个问题，不用你动手。
+在 Apple 修复之前，PrettyDock 会在后台自动处理这个问题，不用你动手。
 
 ## 原因
 
@@ -72,7 +72,7 @@
 - **客人没走、回到店里：** 门卫会再通知一次"客人来了"，店主就知道了，之后客人真的离开时也能接到电话。
 - **客人趁着搬货直接离开了：** 门卫觉得已经通知过了，不会再打电话；店主却一直以为客人还在店里。
 
-DockUnstick 做的，就是在发现店主还在等客人时，把门卫那通电话**再打一遍**。
+PrettyDock 做的，就是在发现店主还在等客人时，把门卫那通电话**再打一遍**。
 
 ## 它做了什么
 
@@ -88,15 +88,17 @@ DockUnstick 做的，就是在发现店主还在等客人时，把门卫那通�
 
 需要 macOS 13 或更高版本，支持 Apple 芯片和 Intel 芯片。
 
+从 0.4.0 起程序改名为 PrettyDock（原名 DockUnstick），升级时请先删除旧的 `DockUnstick.app` 和它的辅助功能条目。设置、统计和「登录时自动启动」都会保留（bundle identifier 没变）；不过「登录项」里可能还显示旧名字，关掉再打开一次即可。
+
 ### 方式一：下载编译好的版本
 
-1. 在 [Releases](https://github.com/super-iiiidol/pretty-dock/releases) 页面下载最新的 `DockUnstick-x.y.z.zip`，解压后把 `DockUnstick.app` 拖到"应用程序"文件夹；
+1. 在 [Releases](https://github.com/super-iiiidol/pretty-dock/releases) 页面下载最新的 `PrettyDock-x.y.z.zip`，解压后把 `PrettyDock.app` 拖到"应用程序"文件夹；
 2. 第一次打开时，macOS 会提示"无法验证开发者"并拒绝打开。这是因为本项目没有使用付费的 Apple 开发者证书签名和公证。请到 **系统设置 → 隐私与安全性**，在页面下方点「仍要打开」。
 
 也可以在终端里去掉下载标记，之后就能直接打开:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/DockUnstick.app
+xattr -dr com.apple.quarantine /Applications/PrettyDock.app
 ```
 
 ### 方式二：从源码编译
@@ -109,37 +111,39 @@ cd pretty-dock
 ./build.sh
 ```
 
-建议先把编译出来的 `DockUnstick.app` 移到"应用程序"文件夹，再打开:
+建议先把编译出来的 `PrettyDock.app` 移到"应用程序"文件夹，再打开:
 
 ```bash
-mv DockUnstick.app /Applications/
-open /Applications/DockUnstick.app
+mv PrettyDock.app /Applications/
+open /Applications/PrettyDock.app
 ```
 
 ### 授权辅助功能
 
-首次打开时，点击菜单栏里的 DockUnstick 图标，在面板中点「授权…」，然后在 **隐私与安全性 → 辅助功能** 里打开 DockUnstick 的开关。面板会自动检测到授权；后续不会再重复弹出授权引导窗口。
+首次打开时，点击菜单栏里的 PrettyDock 图标，在面板中点「授权…」，然后在 **隐私与安全性 → 辅助功能** 里打开 PrettyDock 的开关。面板会自动检测到授权；后续不会再重复弹出授权引导窗口。
 
-> 程序是本机临时签名(ad-hoc)的，**每次重新编译后，macOS 都会把它当成新程序**，旧的授权会失效。这时开关看起来是打开的，但其实没有生效。请用 **−** 删除 DockUnstick，再用 **+** 重新添加。
+> 程序是本机临时签名(ad-hoc)的，**每次重新编译后，macOS 都会把它当成新程序**，旧的授权会失效。这时开关看起来是打开的，但其实没有生效。请用 **−** 删除 PrettyDock，再用 **+** 重新添加。
 >
 > 开发调试时，如果本机已有 Developer ID 证书，可以用 `CODESIGN_IDENTITY="Developer ID Application: 名称 (TEAMID)" ./build.sh` 使用稳定签名，避免每次重建后重新授权。
 
 ## 使用
 
-DockUnstick 在后台运行，不出现在 Dock 里。点击菜单栏图标会直接展开轻量面板；在它运行时再次打开 app 也会显示这个面板，不会创建独立窗口:
+PrettyDock 在后台运行，不出现在 Dock 里。点击菜单栏图标会直接展开轻量面板；在它运行时再次打开 app 也会显示这个面板，不会创建独立窗口:
 
 - **状态:** 是否正在运行；缺少辅助功能权限时，可以从这里直达系统授权设置；
 - **救援仪表盘:** 以今日救援次数为核心，加入救援等级、连续天数、累计修复、成功率、上次修复时间和最近七天趋势；
 - **设置:**
   - 「登录时自动启动」：使用系统的登录项，首次可能需要在 系统设置 → 通用 → 登录项 中允许。登录时自动启动不会展开面板，只在后台安静运行；
   - 「语言」：跟随系统、中文或 English。默认跟随系统：系统首选语言是中文时显示中文，其他语言一律显示英文；
-  - 「菜单栏图标」：「dockUnstick（默认）」保留项目原版图标，另有 23 个样式，包括云朵、街机、人物头像、小动物和彩色 Emoji，选择后立即生效；
+  - 「菜单栏图标」：「原版（默认）」保留项目原版图标，另有 23 个样式，包括云朵、街机、人物头像、小动物和彩色 Emoji，选择后立即生效；
   - 「记录日志」：**默认关闭**。打开后才写入诊断日志；`--dump` 和 `--tap` 诊断模式仍会临时记录；
 - 打开日志、打开项目主页、重置统计或退出。
 
 ## 设置
 
-可以用 `defaults` 调整。除了 `language`、`menuBarIcon` 和 `loggingEnabled` 以外，修改后都要重启 DockUnstick 才生效:
+可以用 `defaults` 调整。除了 `language`、`menuBarIcon` 和 `loggingEnabled` 以外，修改后都要重启 PrettyDock 才生效:
+
+设置域仍然是 `local.dockunstick`，这是程序一直使用的标识，重命名后既有的设置和救援统计都会保留。
 
 | 键 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
@@ -152,7 +156,7 @@ DockUnstick 在后台运行，不出现在 Dock 里。点击菜单栏图标会�
 defaults write local.dockunstick trace -bool false
 ```
 
-日志默认关闭。开启后写入 `~/Library/Logs/DockUnstick.log`；超过 1 MB 时会改名为 `DockUnstick.log.1`(覆盖上一份)，然后重新开始写，所以两个文件加起来最多约 2 MB。
+日志默认关闭。开启后写入 `~/Library/Logs/PrettyDock.log`；超过 1 MB 时会改名为 `PrettyDock.log.1`(覆盖上一份)，然后重新开始写，所以两个文件加起来最多约 2 MB。
 
 ## 诊断模式
 
@@ -160,13 +164,13 @@ defaults write local.dockunstick trace -bool false
 
 ```bash
 # 60 秒内记录窗口服务器发给 Dock 的所有事件(鼠标移动事件只计数)
-open DockUnstick.app --args --tap 60
+open PrettyDock.app --args --tap 60
 
 # 8 秒后导出 Dock 的辅助功能信息(各图标的位置、悬停状态等)
-open DockUnstick.app --args --dump 8
+open PrettyDock.app --args --dump 8
 ```
 
-结果都写入上面的日志文件。运行前请先退出正在运行的 DockUnstick。
+结果都写入上面的日志文件。运行前请先退出正在运行的 PrettyDock。
 
 ## 局限
 
@@ -176,14 +180,14 @@ open DockUnstick.app --args --dump 8
 
 ## 卸载
 
-1. 打开 DockUnstick，关闭「登录时自动启动」，然后点「退出 DockUnstick」；
-2. 删除 `DockUnstick.app`；
-3. 在 系统设置 → 隐私与安全性 → 辅助功能 中删除 DockUnstick；
+1. 打开 PrettyDock，关闭「登录时自动启动」，然后点「退出 PrettyDock」；
+2. 删除 `PrettyDock.app`；
+3. 在 系统设置 → 隐私与安全性 → 辅助功能 中删除 PrettyDock；
 4. 可选：清理设置、统计和日志:
 
 ```bash
 defaults delete local.dockunstick
-rm -f ~/Library/Logs/DockUnstick.log ~/Library/Logs/DockUnstick.log.1
+rm -f ~/Library/Logs/PrettyDock.log ~/Library/Logs/PrettyDock.log.1
 ```
 
 ## 许可证

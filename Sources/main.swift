@@ -1,14 +1,14 @@
-// DockUnstick: works around the Dock staying in its hover state (tooltip shown,
+// PrettyDock: works around the Dock staying in its hover state (tooltip shown,
 // no auto-hide) after swiping between full-screen Spaces with the cursor on an item.
 //
 // Usage (always launch through `open` so the app, not the terminal, owns the
 // Accessibility permission):
-//   open DockUnstick.app                       watch and fix, with an anchored menu bar panel
-//   open DockUnstick.app --args --dump 8       dump Dock AX state after 8 seconds
-//   open DockUnstick.app --args --tap 60       log events delivered to the Dock for 60 seconds
+//   open PrettyDock.app                        watch and fix, with an anchored menu bar panel
+//   open PrettyDock.app --args --dump 8        dump Dock AX state after 8 seconds
+//   open PrettyDock.app --args --tap 60        log events delivered to the Dock for 60 seconds
 // Settings (defaults domain local.dockunstick):
 //   trace        bool, log Dock state at every check (default true)
-// Log: ~/Library/Logs/DockUnstick.log
+// Log: ~/Library/Logs/PrettyDock.log
 
 import AppKit
 import ApplicationServices

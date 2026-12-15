@@ -13,6 +13,7 @@ Requirements: macOS 13+, Xcode or Xcode Command Line Tools, and the standard `sw
 ```sh
 ./build.sh                 # Build and ad-hoc sign PrettyDock.app
 swift Scripts/generate_app_icon.swift   # Re-render Assets/AppIcon-1024.png
+Scripts/package_release.sh # Build the DMG and zip in dist/
 CODESIGN_IDENTITY="Developer ID Application: Name (TEAMID)" ./build.sh  # Stable signing
 open PrettyDock.app        # Launch from the built app, not the terminal
 open PrettyDock.app --args --dump 8    # Dump Dock accessibility state

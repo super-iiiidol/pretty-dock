@@ -92,7 +92,7 @@ PrettyDock 做的，就是在发现店主还在等客人时，把门卫那通电
 
 ### 方式一：下载编译好的版本
 
-1. 在 [Releases](https://github.com/super-iiiidol/pretty-dock/releases) 页面下载最新的 `PrettyDock-x.y.z.zip`，解压后把 `PrettyDock.app` 拖到"应用程序"文件夹；
+1. 在 [Releases](https://github.com/super-iiiidol/pretty-dock/releases) 页面下载最新的 `PrettyDock-x.y.z.dmg`，双击打开后把 `PrettyDock.app` 拖到「应用程序」文件夹；同时也附了 `PrettyDock-x.y.z.zip`，喜欢压缩包可以直接用；
 2. 第一次打开时，macOS 会提示"无法验证开发者"并拒绝打开。这是因为本项目没有使用付费的 Apple 开发者证书签名和公证。请到 **系统设置 → 隐私与安全性**，在页面下方点「仍要打开」。
 
 也可以在终端里去掉下载标记，之后就能直接打开:

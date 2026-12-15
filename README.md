@@ -92,7 +92,7 @@ Because the app is named PrettyDock only since 0.4.0 (it was DockUnstick before)
 
 ### Option 1: download a build
 
-1. Download the latest `PrettyDock-x.y.z.zip` from [Releases](https://github.com/super-iiiidol/pretty-dock/releases), unzip it and drag `PrettyDock.app` into Applications;
+1. Download the latest `PrettyDock-x.y.z.dmg` from [Releases](https://github.com/super-iiiidol/pretty-dock/releases), open it and drag `PrettyDock.app` into Applications. A `PrettyDock-x.y.z.zip` is attached as well, for anyone who prefers a zip;
 2. The first time you open it, macOS says it can't verify the developer and refuses to open it. That's because this project isn't signed and notarized with a paid Apple Developer certificate. Go to **System Settings → Privacy & Security** and click "Open Anyway" near the bottom.
 
 Alternatively, remove the download flag in Terminal, after which it opens normally:
